@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Forma — AI 3D Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span><span>forma<span class="brand-dot">.</span></span></a>
+    <nav><a class="active" href="#create">Создать</a><a href="#how">Как это работает</a></nav>
+    <span class="status"><i></i> AI STUDIO</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> IMAGE TO 3D WORKSPACE</div>
+      <h1>Преврати фото<br>в <span>3D-объект.</span></h1>
+      <p class="hero-copy">Загрузи изображение, опиши желаемый результат и подготовь модель для своего проекта.</p>
+    </section>
+
+    <section class="workspace" id="create">
+      <div class="panel upload-panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Исходное изображение</h2></div><span class="optional">JPG · PNG · WEBP</span></div>
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+          <div class="upload-content" id="uploadContent">
+            <div class="upload-icon">↑</div>
+            <strong>Перетащи фото сюда</strong>
+            <span>или <u>выбери файл</u> на устройстве</span>
+            <small>Лучше всего подойдёт чёткое фото одного объекта</small>
+          </div>
+          <img id="imagePreview" alt="Предпросмотр загруженного изображения" hidden>
+          <button class="remove-image" id="removeImage" type="button" aria-label="Удалить изображение" hidden>×</button>
+        </label>
+        <div class="field-label"><label for="prompt">Описание модели <span>необязательно</span></label></div>
+        <textarea id="prompt" rows="3" placeholder="Например: стилизованная фигурка персонажа, сохранить основные детали..."></textarea>
+        <div class="settings-row">
+          <div><label for="format">Формат экспорта</label><select id="format"><option value="glb">GLB — универсальный</option><option value="obj">OBJ — для редакторов</option><option value="stl">STL — для 3D-печати</option></select></div>
+          <div><label for="quality">Детализация</label><select id="quality"><option>Стандартная</option><option>Высокая</option></select></div>
+        </div>
+        <button class="generate" id="generateBtn"><span>✦</span> Создать 3D-модель <b>↗</b></button>
+        <p class="privacy">Изображение остаётся в этом окне до отправки в подключённый сервис.</p>
+        <div class="notice" id="notice" role="status">Это готовый интерфейс. Для настоящей ИИ-генерации подключи API в файле <code>script.js</code> — инструкция есть в README.</div>
+      </div>
+
+      <div class="panel preview-panel">
+        <div class="panel-heading"><div><span class="step">02</span><h2>3D-просмотр</h2></div><span class="live-tag"><i></i> VIEWPORT</span></div>
+        <div class="viewport" id="viewport">
+          <div class="grid-floor"></div>
+          <div class="preview-placeholder" id="placeholder">
+            <div class="cube-art"><span></span><span></span><span></span></div>
+            <strong>Твоя модель появится здесь</strong>
+            <small>Загрузи фото, чтобы начать</small>
+          </div>
+          <canvas id="modelCanvas"></canvas>
+          <div class="view-controls"><button id="resetView" title="Сбросить вид">⟲</button><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+          <div class="view-label">PERSPECTIVE / 01</div>
+        </div>
+        <div class="preview-footer"><div><span class="file-dot"></span><div><strong id="modelName">Нет модели</strong><small id="modelMeta">Ожидание изображения</small></div></div><button class="download" id="downloadBtn" disabled>↓ Скачать</button></div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div><span class="eyebrow">ПРОСТОЙ ПРОЦЕСС</span><h2>От фотографии<br>до объёма.</h2></div>
+      <div class="how-steps">
+        <article><span>01</span><h3>Загрузи фото</h3><p>Выбери изображение объекта с хорошо видимыми деталями.</p></article>
+        <article><span>02</span><h3>Настрой результат</h3><p>Добавь описание и выбери параметры будущей модели.</p></article>
+        <article><span>03</span><h3>Экспортируй</h3><p>После генерации открой модель в просмотрщике и скачай файл.</p></article>
+      </div>
+    </section>
+    <footer><a class="brand" href="#"><span class="brand-mark">F</span><span>forma<span class="brand-dot">.</span></span></a><span>PERSONAL 3D WORKSPACE · 2026</span></footer>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
